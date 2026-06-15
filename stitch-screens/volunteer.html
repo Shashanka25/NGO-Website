@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CompassionGlobal - Volunteer Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Source+Serif+4:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#83d6c4",
+                        "secondary-fixed-dim": "#c8c6c2",
+                        "surface-dim": "#e1d8d4",
+                        "on-primary-fixed": "#00201b",
+                        "on-primary-container": "#95e8d6",
+                        "on-surface": "#1e1b18",
+                        "on-primary-fixed-variant": "#005046",
+                        "error": "#ba1a1a",
+                        "primary-container": "#006b5d",
+                        "on-secondary-fixed": "#1b1c19",
+                        "secondary-container": "#e1dfdb",
+                        "surface": "#fff8f5",
+                        "tertiary-container": "#a33e13",
+                        "surface-container": "#f5ece7",
+                        "primary-fixed-dim": "#83d6c4",
+                        "on-tertiary-container": "#ffcebd",
+                        "tertiary": "#812900",
+                        "surface-bright": "#fff8f5",
+                        "outline-variant": "#bec9c5",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#34302c",
+                        "on-surface-variant": "#3e4946",
+                        "outline": "#6e7976",
+                        "on-tertiary-fixed-variant": "#812900",
+                        "inverse-on-surface": "#f8efea",
+                        "secondary-fixed": "#e4e2dd",
+                        "surface-variant": "#e9e1dc",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#fbf2ed",
+                        "on-secondary-fixed-variant": "#474744",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "background": "#fff8f5",
+                        "surface-tint": "#006b5d",
+                        "secondary": "#5e5e5b",
+                        "surface-container-highest": "#e9e1dc",
+                        "primary-fixed": "#9ff2e0",
+                        "on-primary": "#ffffff",
+                        "primary": "#005146",
+                        "on-secondary-container": "#63635f",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "surface-container-high": "#efe6e2",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1e1b18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "stack-lg": "64px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["\"Source Serif 4\""],
+                        "headline-xl-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #fff8f5; color: #1e1b18; }
+        .ambient-shadow { box-shadow: 0 4px 24px -4px rgba(0, 107, 93, 0.08); }
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(226, 226, 226, 0.5); }
+    </style>
+</head>
+<body class="font-body-md text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Component -->
+<nav class="bg-surface dark:bg-surface-dim docked full-width top-0 sticky z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<a class="text-headline-md font-headline-lg text-primary dark:text-primary-fixed tracking-tight" href="#">CompassionGlobal</a>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Programs</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Impact</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md font-label-md" href="#">Get Involved</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors hover:scale-95 duration-200 hidden md:block">
+                Donate Now
+            </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[614px] flex items-center justify-center py-stack-lg px-margin-desktop overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover object-center opacity-90" data-alt="A diverse group of passionate volunteers working together in a community garden, bathed in warm, hopeful sunlight. The scene is dynamic and collaborative, showcasing genuine smiles and active engagement. The lighting is natural and uplifting, emphasizing a modern, professional, yet deeply human-centric aesthetic typical of high-impact NGO photography. Colors are rich with earthy greens and warm tones, aligning with a light-mode, hopeful design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJu3pKfo5VrWLHEz2bHWVFMuE548erygkTZN9fda8-taNcEeQB2c-6qadpEj1NMWOPAo4OiLOJ56XwbtAwoz2UQLvPe_cDTfA0D7xBKi2D-wTknxGkBbo3usSh_XMWlcIVdDW1WxvbVKmOBPxZJSi77d6OhnvmMwOw1wXfWFVFeFc77SanJMvVM56dXjMorrGNa8vuSfFySbNOj8o5B6bnukB_8RRSs66hyejUqq6bivAF1FXjh1lgiX66OFyZ4GU19lP_6raUjzAP"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-stack-md justify-center">
+<span class="text-label-md font-label-md text-primary tracking-widest uppercase">Volunteer Hub</span>
+<h1 class="text-headline-xl font-headline-xl text-on-surface max-w-xl">Join our global community of change-makers.</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">Your time and skills can transform communities. Whether on the ground or across the digital divide, there is a vital role waiting for you.</p>
+<div class="flex gap-4 mt-4">
+<a class="bg-primary text-on-primary px-8 py-4 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors inline-flex items-center gap-2" href="#apply">
+                            Apply Now
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="border-2 border-primary text-primary px-8 py-4 rounded-full text-label-md font-label-md hover:bg-surface-container transition-colors" href="#openings">
+                            View Roles
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-stack-lg px-margin-desktop bg-surface-container-low">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-stack-lg max-w-2xl mx-auto">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-stack-sm">The Journey to Impact</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Becoming a volunteer is a straightforward process designed to align your unique skills with the communities that need them most.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter relative">
+<!-- Connecting line for desktop -->
+<div class="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-outline-variant/30 z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20">
+<div class="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center mb-6 border-4 border-surface">
+<span class="material-symbols-outlined text-[40px] text-primary" data-weight="fill">contract_edit</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">1. Apply</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Tell us about your background, skills, and availability through our streamlined application form.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20">
+<div class="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center mb-6 border-4 border-surface">
+<span class="material-symbols-outlined text-[40px] text-primary" data-weight="fill">handshake</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">2. Match</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Our coordination team will review your profile and find the perfect project alignment for your expertise.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20">
+<div class="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center mb-6 border-4 border-surface">
+<span class="material-symbols-outlined text-[40px] text-primary" data-weight="fill">public</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">3. Impact</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Join the field or log in remotely to begin making a tangible difference in global communities.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Current Openings (Bento Grid Style) -->
+<section class="py-stack-lg px-margin-desktop bg-surface" id="openings">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-stack-lg gap-6">
+<div class="max-w-2xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-stack-sm">Current Openings</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">We are actively seeking passionate individuals for these critical roles across our global operations.</p>
+</div>
+<a class="text-primary font-label-md text-label-md hover:underline underline-offset-4 flex items-center gap-1" href="#">
+                        View All Roles <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter auto-rows-[280px]">
+<!-- Highlighted Role Card (Spans 2 columns) -->
+<div class="md:col-span-2 relative rounded-xl overflow-hidden group cursor-pointer ambient-shadow">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A focused digital mentor guiding a student on a laptop in a bright, modern learning center. The environment is clean and professional, emphasizing a hopeful, tech-forward aesthetic. Warm, diffused lighting highlights their collaboration, reflecting a light-mode, human-centric design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWQxYyI2dSpCrbCD_T0YBtsDO9R4RPmCUy_xvJf3LAAmgDspvQxyLyl-bsCeiyLh7CZRpSmaaL7pcaeXxuEfcCSk3aTkCjqM8BgmOBC96kdgW8rxvYsne_Uc7MP5T8X5-WT_CmWwqp76LDF2K9F3PF_qJGFYYjltXAD_3lcA8GKFH3tRsb4ukNo8JnfX5RyIP-sKtJWF9IizXADIALmDCvry5cPy8RgsmJmekhk3OIK1CEJrtp8yGI22aXuU8ye6Ga5aZd8OP8Q-Jt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/40 to-transparent"></div>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<div class="flex gap-2 mb-3 flex-wrap">
+<span class="bg-surface/90 backdrop-blur text-primary px-3 py-1 rounded-full text-xs font-label-md">Remote</span>
+<span class="bg-surface/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-xs font-label-md">Tech</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-surface mb-2">Digital Mentor</h3>
+<p class="text-body-md font-body-md text-surface-variant line-clamp-2">Empower the next generation by teaching foundational coding and digital literacy skills to students in emerging regions.</p>
+</div>
+</div>
+<!-- Standard Role Card -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<div>
+<div class="flex gap-2 mb-4 flex-wrap">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-label-md">On-Site</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-xs font-label-md">Organization</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Field Logistics Coordinator</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3">Manage supply chains and ensure critical resources reach communities during crisis response operations.</p>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-label-md font-label-md text-secondary">Nairobi, Kenya</span>
+<span class="material-symbols-outlined text-primary">arrow_outward</span>
+</div>
+</div>
+<!-- Standard Role Card -->
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<div>
+<div class="flex gap-2 mb-4 flex-wrap">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-label-md">Hybrid</span>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-xs font-label-md">Communication</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Community Outreach</h3>
+<p class="text-body-md font-body-md text-on-surface-variant line-clamp-3">Act as the bridge between our programs and local leaders, facilitating workshops and gathering community feedback.</p>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-label-md font-label-md text-secondary">Global</span>
+<span class="material-symbols-outlined text-primary">arrow_outward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Application Form Section (Glassmorphism layout) -->
+<section class="py-stack-lg px-margin-desktop relative overflow-hidden" id="apply">
+<!-- Decorative background blob -->
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary-fixed/30 rounded-full blur-3xl -z-10 translate-x-1/3 -translate-y-1/4"></div>
+<div class="max-w-4xl mx-auto glass-panel rounded-xl p-8 md:p-12 ambient-shadow">
+<div class="text-center mb-stack-md">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-2">Volunteer Application</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Begin your journey. Tell us how you'd like to contribute.</p>
+</div>
+<!-- Form Progress Indicator -->
+<div class="flex justify-between items-center mb-stack-lg relative">
+<div class="absolute left-0 right-0 h-1 bg-surface-variant top-1/2 -translate-y-1/2 z-0"></div>
+<div class="absolute left-0 w-1/3 h-1 bg-primary top-1/2 -translate-y-1/2 z-0 transition-all duration-300" id="form-progress"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md border-4 border-surface shadow-sm">1</div>
+<span class="text-xs font-label-md mt-2 text-primary hidden md:block">Details</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md border-4 border-surface shadow-sm transition-colors duration-300" id="step2-indicator">2</div>
+<span class="text-xs font-label-md mt-2 text-on-surface-variant hidden md:block">Skills</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-md text-label-md border-4 border-surface shadow-sm transition-colors duration-300" id="step3-indicator">3</div>
+<span class="text-xs font-label-md mt-2 text-on-surface-variant hidden md:block">Motivation</span>
+</div>
+</div>
+<form class="space-y-6" id="volunteer-form">
+<!-- Step 1: Personal Details -->
+<div class="space-y-6 transition-opacity duration-300" id="step-1">
+<h3 class="text-headline-md font-headline-md text-on-surface border-b border-outline-variant/30 pb-2">Personal Details</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Full Name</label>
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="Jane Doe" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Email Address</label>
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="jane@example.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-label-md font-label-md text-on-surface">Location (City, Country)</label>
+<input class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="e.g. London, UK" type="text"/>
+</div>
+</div>
+<div class="flex justify-end pt-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2" onclick="nextStep(2)" type="button">
+                                Next Step <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Step 2: Skills & Interests (Hidden initially) -->
+<div class="space-y-6 hidden opacity-0 transition-opacity duration-300" id="step-2">
+<h3 class="text-headline-md font-headline-md text-on-surface border-b border-outline-variant/30 pb-2">Skills &amp; Areas of Interest</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Select all areas where you feel you can contribute.</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="flex items-center gap-3 p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Education</span>
+</label>
+<label class="flex items-center gap-3 p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Healthcare</span>
+</label>
+<label class="flex items-center gap-3 p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Admin / Ops</span>
+</label>
+<label class="flex items-center gap-3 p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Marketing</span>
+</label>
+<label class="flex items-center gap-3 p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Tech / IT</span>
+</label>
+<label class="flex items-center gap-3 p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-colors has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Logistics</span>
+</label>
+</div>
+<div class="flex justify-between pt-4">
+<button class="border-2 border-outline-variant text-on-surface px-8 py-3 rounded-full text-label-md font-label-md hover:bg-surface-container transition-colors" onclick="nextStep(1)" type="button">
+                                Back
+                            </button>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2" onclick="nextStep(3)" type="button">
+                                Next Step <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Step 3: Availability & Motivation (Hidden initially) -->
+<div class="space-y-6 hidden opacity-0 transition-opacity duration-300" id="step-3">
+<h3 class="text-headline-md font-headline-md text-on-surface border-b border-outline-variant/30 pb-2">Availability &amp; Motivation</h3>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Why do you want to join CompassionGlobal?</label>
+<textarea class="w-full bg-transparent border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary p-4 text-body-md font-body-md text-on-surface placeholder-secondary transition-all" placeholder="Share a brief note about what inspires you..." rows="4"></textarea>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<label class="text-label-md font-label-md text-on-surface">Weekly Availability</label>
+<select class="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-3 text-body-md font-body-md text-on-surface focus:ring-0 transition-all appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select estimated hours...</option>
+<option value="1-5">1 - 5 hours / week</option>
+<option value="5-15">5 - 15 hours / week</option>
+<option value="15-25">15 - 25 hours / week</option>
+<option value="full">Full-time deployment</option>
+</select>
+</div>
+<div class="flex justify-between pt-4">
+<button class="border-2 border-outline-variant text-on-surface px-8 py-3 rounded-full text-label-md font-label-md hover:bg-surface-container transition-colors" onclick="nextStep(2)" type="button">
+                                Back
+                            </button>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2 shadow-md" type="button">
+                                Submit Application <span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container dark:bg-inverse-surface full-width bg-surface-container-high dark:bg-inverse-surface mt-stack-lg flat no shadows">
+<div class="max-w-container-max mx-auto px-margin-desktop py-stack-lg grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-1 flex flex-col gap-4">
+<span class="text-headline-md font-headline-md text-primary dark:text-primary-fixed">CompassionGlobal</span>
+<p class="text-body-md font-body-md text-on-surface dark:text-inverse-on-surface mt-2 max-w-xs">
+                    Empowering communities and fostering sustainable change worldwide.
+                </p>
+</div>
+<div class="md:col-span-2 flex flex-col md:flex-row justify-center gap-8 md:gap-16">
+<div class="flex flex-col gap-3">
+<span class="text-label-md font-label-md text-on-surface dark:text-inverse-on-surface font-bold uppercase tracking-wider mb-2">Organization</span>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 Transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 Transition-colors duration-300" href="#">Financial Reports</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-label-md font-label-md text-on-surface dark:text-inverse-on-surface font-bold uppercase tracking-wider mb-2">Connect</span>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 Transition-colors duration-300" href="#">Careers</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 Transition-colors duration-300" href="#">Contact Us</a>
+</div>
+</div>
+<div class="md:col-span-1 flex flex-col justify-end text-left md:text-right mt-8 md:mt-0">
+<p class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant">
+                    © 2024 CompassionGlobal. All rights reserved. Transparency and impact first.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple multi-step form logic
+        function nextStep(step) {
+            // Hide all steps
+            document.getElementById('step-1').classList.add('hidden', 'opacity-0');
+            document.getElementById('step-2').classList.add('hidden', 'opacity-0');
+            document.getElementById('step-3').classList.add('hidden', 'opacity-0');
+
+            // Reset indicators
+            document.getElementById('step2-indicator').classList.remove('bg-primary', 'text-on-primary');
+            document.getElementById('step2-indicator').classList.add('bg-surface-variant', 'text-on-surface-variant');
+            document.getElementById('step3-indicator').classList.remove('bg-primary', 'text-on-primary');
+            document.getElementById('step3-indicator').classList.add('bg-surface-variant', 'text-on-surface-variant');
+
+            // Show current step with a slight delay for fade effect
+            setTimeout(() => {
+                document.getElementById(`step-${step}`).classList.remove('hidden');
+                // Trigger reflow
+                void document.getElementById(`step-${step}`).offsetWidth;
+                document.getElementById(`step-${step}`).classList.remove('opacity-0');
+            }, 50);
+
+            // Update Progress Bar & Indicators
+            const progressBar = document.getElementById('form-progress');
+            if(step === 1) {
+                progressBar.style.width = '33%';
+            } else if (step === 2) {
+                progressBar.style.width = '66%';
+                document.getElementById('step2-indicator').classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                document.getElementById('step2-indicator').classList.add('bg-primary', 'text-on-primary');
+            } else if (step === 3) {
+                progressBar.style.width = '100%';
+                document.getElementById('step2-indicator').classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                document.getElementById('step2-indicator').classList.add('bg-primary', 'text-on-primary');
+                document.getElementById('step3-indicator').classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                document.getElementById('step3-indicator').classList.add('bg-primary', 'text-on-primary');
+            }
+        }
+    </script>
+</body></html>

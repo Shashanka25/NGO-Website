@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Volunteer Dashboard - CompassionGlobal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Source+Serif+4:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e1dfdb",
+                        "on-surface-variant": "#3e4946",
+                        "on-secondary-container": "#63635f",
+                        "background": "#fff8f5",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-secondary-fixed": "#1b1c19",
+                        "surface-variant": "#e9e1dc",
+                        "on-tertiary-container": "#ffcebd",
+                        "surface-container-high": "#efe6e2",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary-fixed": "#00201b",
+                        "tertiary-container": "#a33e13",
+                        "secondary-fixed-dim": "#c8c6c2",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "surface-dim": "#e1d8d4",
+                        "on-surface": "#1e1b18",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#005046",
+                        "outline": "#6e7976",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#34302c",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-tint": "#006b5d",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#005146",
+                        "surface-container-low": "#fbf2ed",
+                        "inverse-primary": "#83d6c4",
+                        "tertiary": "#812900",
+                        "surface-container": "#f5ece7",
+                        "surface": "#fff8f5",
+                        "secondary": "#5e5e5b",
+                        "on-tertiary-fixed-variant": "#812900",
+                        "secondary-fixed": "#e4e2dd",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#83d6c4",
+                        "on-secondary-fixed-variant": "#474744",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-background": "#1e1b18",
+                        "surface-bright": "#fff8f5",
+                        "on-primary-container": "#95e8d6",
+                        "primary-fixed": "#9ff2e0",
+                        "inverse-on-surface": "#f8efea",
+                        "primary-container": "#006b5d",
+                        "outline-variant": "#bec9c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "base": "8px",
+                        "stack-lg": "64px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-xl-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["\"Source Serif 4\""]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-dim docked full-width top-0 sticky z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<div class="text-headline-md font-headline-lg text-primary dark:text-primary-fixed tracking-tight">CompassionGlobal</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Programs</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Impact</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md font-label-md" href="#">Get Involved</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full text-label-md font-label-md hover:opacity-90 transition-opacity">Donate Now</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col gap-stack-lg">
+<!-- Welcome Section -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md bg-surface-container rounded-xl p-8 border border-outline-variant/30">
+<div>
+<h1 class="text-headline-xl font-headline-xl text-primary mb-2">Welcome back, Jane!</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Your dedication continues to shape a better tomorrow. Here is a snapshot of your incredible impact journey with CompassionGlobal.</p>
+</div>
+<div class="flex gap-4">
+<div class="text-center px-6 py-4 bg-surface rounded-lg border border-outline-variant/50">
+<div class="text-headline-lg font-headline-lg text-primary">142</div>
+<div class="text-label-md font-label-md text-on-surface-variant">Hours Voluntered</div>
+</div>
+<div class="text-center px-6 py-4 bg-surface rounded-lg border border-outline-variant/50">
+<div class="text-headline-lg font-headline-lg text-tertiary-container">8</div>
+<div class="text-label-md font-label-md text-on-surface-variant">Lives Impacted</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Active Tasks (Span 8) -->
+<section class="md:col-span-8 flex flex-col gap-stack-md">
+<div class="flex justify-between items-center border-b border-outline-variant/50 pb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface">Active Roles &amp; Tasks</h2>
+<a class="text-primary text-label-md font-label-md hover:underline flex items-center gap-1" href="#">View All <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-surface rounded-lg p-6 border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-label-md font-label-md">Digital Mentor</span>
+<span class="material-symbols-outlined text-outline">laptop_mac</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-2 relative z-10">Youth Tech Literacy Program</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 relative z-10">Guiding high school students through foundational coding exercises.</p>
+<div class="flex gap-2 relative z-10">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-label-md font-label-md flex-grow">Access Curriculum</button>
+<button class="border border-primary text-primary px-4 py-2 rounded-lg text-label-md font-label-md flex items-center justify-center"><span class="material-symbols-outlined">chat</span></button>
+</div>
+</div>
+<div class="bg-surface rounded-lg p-6 border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-container/10 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<span class="bg-tertiary-container/10 text-tertiary-container px-3 py-1 rounded-full text-label-md font-label-md">Event Coordinator</span>
+<span class="material-symbols-outlined text-outline">event</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-2 relative z-10">Annual Clean Water Gala</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 relative z-10">Managing logistics for the upcoming regional fundraising event.</p>
+<div class="flex gap-2 relative z-10">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-label-md font-label-md flex-grow">Review Checklist</button>
+<button class="border border-primary text-primary px-4 py-2 rounded-lg text-label-md font-label-md flex items-center justify-center"><span class="material-symbols-outlined">mail</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Schedule (Span 4) -->
+<section class="md:col-span-4 flex flex-col gap-stack-md">
+<div class="flex justify-between items-center border-b border-outline-variant/50 pb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface">Upcoming Schedule</h2>
+</div>
+<div class="bg-surface-container rounded-lg p-6 flex flex-col gap-4">
+<div class="flex gap-4 items-start pb-4 border-b border-outline-variant/30">
+<div class="flex flex-col items-center justify-center bg-surface w-14 h-14 rounded-lg border border-outline-variant text-center flex-shrink-0">
+<span class="text-label-md font-label-md text-primary leading-none">OCT</span>
+<span class="text-headline-md font-headline-md text-on-surface leading-none mt-1">12</span>
+</div>
+<div>
+<h4 class="text-body-md font-body-md font-semibold text-on-surface">Mentoring Session</h4>
+<p class="text-label-md font-label-md text-on-surface-variant flex items-center gap-1 mt-1"><span class="material-symbols-outlined" style="font-size: 14px;">schedule</span> 4:00 PM - 5:30 PM (Virtual)</p>
+</div>
+</div>
+<div class="flex gap-4 items-start pb-4 border-b border-outline-variant/30">
+<div class="flex flex-col items-center justify-center bg-surface w-14 h-14 rounded-lg border border-outline-variant text-center flex-shrink-0">
+<span class="text-label-md font-label-md text-primary leading-none">OCT</span>
+<span class="text-headline-md font-headline-md text-on-surface leading-none mt-1">18</span>
+</div>
+<div>
+<h4 class="text-body-md font-body-md font-semibold text-on-surface">Gala Venue Walkthrough</h4>
+<p class="text-label-md font-label-md text-on-surface-variant flex items-center gap-1 mt-1"><span class="material-symbols-outlined" style="font-size: 14px;">location_on</span> City Center Hall</p>
+</div>
+</div>
+<button class="w-full py-3 border-2 border-primary text-primary rounded-lg text-label-md font-label-md hover:bg-primary/5 transition-colors mt-2">Sync to Calendar</button>
+</div>
+</section>
+<!-- Milestones (Span 6) -->
+<section class="md:col-span-6 flex flex-col gap-stack-md mt-stack-sm">
+<div class="flex justify-between items-center border-b border-outline-variant/50 pb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface">Milestones &amp; Impact</h2>
+</div>
+<div class="bg-surface rounded-lg border border-outline-variant p-6 h-full flex flex-col justify-center relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined" style="font-size: 200px; font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="mb-6 relative z-10">
+<div class="flex justify-between items-end mb-2">
+<span class="text-body-lg font-body-lg text-on-surface">Next Milestone: <strong class="text-primary">Global Guardian</strong></span>
+<span class="text-label-md font-label-md text-on-surface-variant">142 / 200 Hours</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-4">
+<div class="bg-primary h-4 rounded-full" style="width: 71%"></div>
+</div>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-label-md font-label-md text-center">100 Hours Club</span>
+</div>
+<div class="flex flex-col items-center opacity-50 grayscale">
+<div class="w-16 h-16 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center mb-2 border-2 border-dashed border-outline">
+<span class="material-symbols-outlined" style="font-size: 32px;">lock</span>
+</div>
+<span class="text-label-md font-label-md text-center">200 Hours Club</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended Opportunities (Span 6) -->
+<section class="md:col-span-6 flex flex-col gap-stack-md mt-stack-sm">
+<div class="flex justify-between items-center border-b border-outline-variant/50 pb-2">
+<h2 class="text-headline-md font-headline-md text-on-surface">Recommended For You</h2>
+</div>
+<div class="bg-surface-container-low rounded-lg border border-outline-variant p-0 overflow-hidden flex flex-col sm:flex-row">
+<div class="w-full sm:w-1/3 h-48 sm:h-auto bg-surface-variant relative">
+<!-- Abstract pattern instead of image -->
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, theme('colors.primary') 1px, transparent 0); background-size: 16px 16px;"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary/50" style="font-size: 64px;">language</span>
+</div>
+</div>
+<div class="w-full sm:w-2/3 p-6 flex flex-col justify-center">
+<div class="flex gap-2 mb-2">
+<span class="text-label-md font-label-md text-primary bg-primary/10 px-2 py-0.5 rounded">Remote</span>
+<span class="text-label-md font-label-md text-tertiary-container bg-tertiary-container/10 px-2 py-0.5 rounded">Translation</span>
+</div>
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-2">Document Translator (Spanish)</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4 line-clamp-2">Help us translate educational materials for our new community centers in Central America.</p>
+<button class="bg-transparent border-2 border-primary text-primary px-4 py-2 rounded-lg text-label-md font-label-md self-start hover:bg-primary/5 transition-colors">View Details</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-inverse-surface full-width bg-surface-container-high dark:bg-inverse-surface mt-stack-lg flat no shadows">
+<div class="max-w-container-max mx-auto px-margin-desktop py-stack-lg grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-4 mb-4">
+<div class="text-headline-md font-headline-md text-primary dark:text-primary-fixed">CompassionGlobal</div>
+</div>
+<div>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 transition-colors duration-300 block mb-2 text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 transition-colors duration-300 block mb-2 text-label-md font-label-md" href="#">Financial Reports</a>
+</div>
+<div>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 transition-colors duration-300 block mb-2 text-label-md font-label-md" href="#">Careers</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed underline underline-offset-4 transition-colors duration-300 block mb-2 text-label-md font-label-md" href="#">Contact Us</a>
+</div>
+<div class="col-span-1 md:col-span-4 mt-8 pt-4 border-t border-outline-variant/30">
+<p class="text-body-md font-body-md text-on-surface-variant">© 2024 CompassionGlobal. All rights reserved. Transparency and impact first.</p>
+</div>
+</div>
+</footer>
+</body></html>
