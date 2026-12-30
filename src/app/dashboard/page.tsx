@@ -1,27 +1,28 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = (onChange: () => void) => {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+};
+const readName = () => localStorage.getItem("volunteerName");
 
 export default function Dashboard() {
-  const [userName, setUserName] = useState("Volunteer");
+  const savedName = useSyncExternalStore(subscribe, readName, () => null);
+  const userName = savedName?.split(" ")[0] || "Volunteer";
 
-  useEffect(() => {
-    const savedName = localStorage.getItem("volunteerName");
-    if (savedName) {
-      setUserName(savedName.split(" ")[0]); // Use first name
-    }
-  }, []);
-
-  return (<main className="flex-grow">
+  return (<div className="max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col gap-stack-lg">
 {/*  Welcome Section  */}
 <section className="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md bg-surface-container rounded-xl p-8 border border-outline-variant/30">
 <div>
 <h1 className="text-headline-xl font-headline-xl text-primary mb-2">Welcome back, {userName}!</h1>
 <p className="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Your dedication continues to shape a better tomorrow. Here is a snapshot of your incredible impact journey with CompassionGlobal.</p>
+<p className="text-label-md font-label-md text-on-surface-variant mt-3">The figures and tasks on this page are sample data.</p>
 </div>
 <div className="flex gap-4">
 <div className="text-center px-6 py-4 bg-surface rounded-lg border border-outline-variant/50">
 <div className="text-headline-lg font-headline-lg text-primary">142</div>
-<div className="text-label-md font-label-md text-on-surface-variant">Hours Voluntered</div>
+<div className="text-label-md font-label-md text-on-surface-variant">Hours Volunteered</div>
 </div>
 <div className="text-center px-6 py-4 bg-surface rounded-lg border border-outline-variant/50">
 <div className="text-headline-lg font-headline-lg text-tertiary-container">8</div>
@@ -133,7 +134,7 @@ export default function Dashboard() {
 <div className="bg-surface-container-low rounded-lg border border-outline-variant p-0 overflow-hidden flex flex-col sm:flex-row">
 <div className="w-full sm:w-1/3 h-48 sm:h-auto bg-surface-variant relative">
 {/*  Abstract pattern instead of image  */}
-<div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 2px 2px, theme('colors.primary') 1px, transparent 0)", backgroundSize: '16px 16px' }}></div>
+<div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 2px 2px, var(--color-primary) 1px, transparent 0)", backgroundSize: '16px 16px' }}></div>
 <div className="absolute inset-0 flex items-center justify-center">
 <span className="material-symbols-outlined text-primary/50" style={{ fontSize: '64px' }}>language</span>
 </div>
@@ -150,5 +151,5 @@ export default function Dashboard() {
 </div>
 </section>
 </div>
-</main>);
+</div>);
 }

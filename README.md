@@ -35,6 +35,6 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## 💡 Usage Guide
 
-- **Test the Donation Feature:** Navigate to the Home page, choose a donation amount, and click "Donate Securely". You can enter a valid UPI ID (e.g., `yourname@sbi`) to test the live QR code generation, which can be scanned with any standard UPI app.
-- **Test the Volunteer Hub:** Navigate to the Volunteer page (`/volunteer`) and fill out the multi-step form. Your name will be cached in your browser.
-- **Test the Dashboard:** Upon submitting the volunteer form, you will be redirected to the Dashboard (`/dashboard`), which will dynamically greet you by your first name.
+- **Test the Donation Feature:** Navigate to the Home page, choose a donation amount, and click "Donate Securely". Enter your own UPI ID to get a QR code that any UPI app can scan. **It is a real payment request to the ID you typed**, so only enter your own.
+- **Test the Volunteer Hub:** Navigate to the Volunteer page (`/volunteer`) and fill out the multi-step form. Nothing is sent anywhere: only your name is saved, in your browser.
+- **Test the Dashboard:** After the volunteer form, open the Dashboard (`/dashboard`). It greets you by your first name. Its figures and tasks are sample data.

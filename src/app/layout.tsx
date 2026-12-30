@@ -27,6 +27,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`scroll-smooth ${plusJakarta.variable} ${sourceSerif.variable} antialiased`}
     >
       <head>

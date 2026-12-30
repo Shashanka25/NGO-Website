@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // A CommonJS script that made the first version of the pages.
+    "convert.js",
   ]),
 ]);
 

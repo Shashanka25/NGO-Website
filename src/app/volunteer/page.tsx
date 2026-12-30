@@ -1,24 +1,34 @@
 "use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 export default function Volunteer() {
   const [currentStep, setCurrentStep] = useState(1);
   const [name, setName] = useState("");
-  const router = useRouter();
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = () => {
-    if (name.trim()) {
-      localStorage.setItem("volunteerName", name.trim());
+  // Checks the fields of the step on screen before going on.
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fields = event.currentTarget.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      `[data-step="${currentStep}"] :is(input, select, textarea)`,
+    );
+    for (const field of fields) {
+      if (!field.reportValidity()) return;
     }
-    alert("Application Submitted!");
-    router.push("/dashboard");
+    if (currentStep < 3) {
+      setCurrentStep(currentStep + 1);
+      return;
+    }
+    localStorage.setItem("volunteerName", name.trim());
+    setSubmitted(true);
   };
-  return (<main className="flex-grow">
+
+  return (<>
 {/*  Hero Section  */}
-<section className="relative w-full min-h-[614px] flex items-center justify-center py-stack-lg px-margin-desktop overflow-hidden">
+<section className="relative w-full min-h-[614px] flex items-center justify-center py-stack-lg px-margin-mobile md:px-margin-desktop overflow-hidden">
 <div className="absolute inset-0 z-0">
-<img className="w-full h-full object-cover object-center opacity-90" data-alt="A diverse group of passionate volunteers working together in a community garden, bathed in warm, hopeful sunlight. The scene is dynamic and collaborative, showcasing genuine smiles and active engagement. The lighting is natural and uplifting, emphasizing a modern, professional, yet deeply human-centric aesthetic typical of high-impact NGO photography. Colors are rich with earthy greens and warm tones, aligning with a light-mode, hopeful design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJu3pKfo5VrWLHEz2bHWVFMuE548erygkTZN9fda8-taNcEeQB2c-6qadpEj1NMWOPAo4OiLOJ56XwbtAwoz2UQLvPe_cDTfA0D7xBKi2D-wTknxGkBbo3usSh_XMWlcIVdDW1WxvbVKmOBPxZJSi77d6OhnvmMwOw1wXfWFVFeFc77SanJMvVM56dXjMorrGNa8vuSfFySbNOj8o5B6bnukB_8RRSs66hyejUqq6bivAF1FXjh1lgiX66OFyZ4GU19lP_6raUjzAP"/>
+<img alt="Volunteers working together in a community garden" className="w-full h-full object-cover object-center opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJu3pKfo5VrWLHEz2bHWVFMuE548erygkTZN9fda8-taNcEeQB2c-6qadpEj1NMWOPAo4OiLOJ56XwbtAwoz2UQLvPe_cDTfA0D7xBKi2D-wTknxGkBbo3usSh_XMWlcIVdDW1WxvbVKmOBPxZJSi77d6OhnvmMwOw1wXfWFVFeFc77SanJMvVM56dXjMorrGNa8vuSfFySbNOj8o5B6bnukB_8RRSs66hyejUqq6bivAF1FXjh1lgiX66OFyZ4GU19lP_6raUjzAP"/>
 <div className="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/80 to-transparent"></div>
 </div>
 <div className="relative z-10 max-w-container-max w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter">
@@ -39,7 +49,7 @@ export default function Volunteer() {
 </div>
 </section>
 {/*  How It Works Section  */}
-<section className="py-stack-lg px-margin-desktop bg-surface-container-low">
+<section className="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-low">
 <div className="max-w-container-max mx-auto">
 <div className="text-center mb-stack-lg max-w-2xl mx-auto">
 <h2 className="text-headline-lg font-headline-lg text-on-surface mb-stack-sm">The Journey to Impact</h2>
@@ -49,7 +59,7 @@ export default function Volunteer() {
 {/*  Connecting line for desktop  */}
 <div className="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-outline-variant/30 z-0"></div>
 {/*  Step 1  */}
-<div className="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20">
+<div className="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20 reveal">
 <div className="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center mb-6 border-4 border-surface">
 <span className="material-symbols-outlined text-[40px] text-primary" data-weight="fill">contract_edit</span>
 </div>
@@ -57,7 +67,7 @@ export default function Volunteer() {
 <p className="text-body-md font-body-md text-on-surface-variant">Tell us about your background, skills, and availability through our streamlined application form.</p>
 </div>
 {/*  Step 2  */}
-<div className="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20">
+<div className="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20 reveal">
 <div className="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center mb-6 border-4 border-surface">
 <span className="material-symbols-outlined text-[40px] text-primary" data-weight="fill">handshake</span>
 </div>
@@ -65,7 +75,7 @@ export default function Volunteer() {
 <p className="text-body-md font-body-md text-on-surface-variant">Our coordination team will review your profile and find the perfect project alignment for your expertise.</p>
 </div>
 {/*  Step 3  */}
-<div className="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20">
+<div className="relative z-10 flex flex-col items-center text-center p-6 bg-surface rounded-xl ambient-shadow border border-outline-variant/20 reveal">
 <div className="w-24 h-24 rounded-full bg-primary-container/10 flex items-center justify-center mb-6 border-4 border-surface">
 <span className="material-symbols-outlined text-[40px] text-primary" data-weight="fill">public</span>
 </div>
@@ -76,21 +86,18 @@ export default function Volunteer() {
 </div>
 </section>
 {/*  Current Openings (Bento Grid Style)  */}
-<section className="py-stack-lg px-margin-desktop bg-surface" id="openings">
+<section className="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface" id="openings">
 <div className="max-w-container-max mx-auto">
 <div className="flex flex-col md:flex-row justify-between items-end mb-stack-lg gap-6">
 <div className="max-w-2xl">
 <h2 className="text-headline-lg font-headline-lg text-on-surface mb-stack-sm">Current Openings</h2>
 <p className="text-body-md font-body-md text-on-surface-variant">We are actively seeking passionate individuals for these critical roles across our global operations.</p>
 </div>
-<a className="text-primary font-label-md text-label-md hover:underline underline-offset-4 flex items-center gap-1" href="#">
-                        View All Roles <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
 </div>
-<div className="grid grid-cols-1 md:grid-cols-4 gap-gutter auto-rows-[280px]">
+<div className="grid grid-cols-1 md:grid-cols-4 gap-gutter auto-rows-[minmax(280px,auto)]">
 {/*  Highlighted Role Card (Spans 2 columns)  */}
-<div className="md:col-span-2 relative rounded-xl overflow-hidden group cursor-pointer ambient-shadow">
-<img className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A focused digital mentor guiding a student on a laptop in a bright, modern learning center. The environment is clean and professional, emphasizing a hopeful, tech-forward aesthetic. Warm, diffused lighting highlights their collaboration, reflecting a light-mode, human-centric design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWQxYyI2dSpCrbCD_T0YBtsDO9R4RPmCUy_xvJf3LAAmgDspvQxyLyl-bsCeiyLh7CZRpSmaaL7pcaeXxuEfcCSk3aTkCjqM8BgmOBC96kdgW8rxvYsne_Uc7MP5T8X5-WT_CmWwqp76LDF2K9F3PF_qJGFYYjltXAD_3lcA8GKFH3tRsb4ukNo8JnfX5RyIP-sKtJWF9IizXADIALmDCvry5cPy8RgsmJmekhk3OIK1CEJrtp8yGI22aXuU8ye6Ga5aZd8OP8Q-Jt"/>
+<a href="#apply" className="md:col-span-2 relative rounded-xl overflow-hidden group cursor-pointer ambient-shadow">
+<img alt="A mentor helping a student on a laptop" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWQxYyI2dSpCrbCD_T0YBtsDO9R4RPmCUy_xvJf3LAAmgDspvQxyLyl-bsCeiyLh7CZRpSmaaL7pcaeXxuEfcCSk3aTkCjqM8BgmOBC96kdgW8rxvYsne_Uc7MP5T8X5-WT_CmWwqp76LDF2K9F3PF_qJGFYYjltXAD_3lcA8GKFH3tRsb4ukNo8JnfX5RyIP-sKtJWF9IizXADIALmDCvry5cPy8RgsmJmekhk3OIK1CEJrtp8yGI22aXuU8ye6Ga5aZd8OP8Q-Jt"/>
 <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/40 to-transparent"></div>
 <div className="absolute inset-0 p-6 flex flex-col justify-end">
 <div className="flex gap-2 mb-3 flex-wrap">
@@ -100,9 +107,9 @@ export default function Volunteer() {
 <h3 className="text-headline-md font-headline-md text-surface mb-2">Digital Mentor</h3>
 <p className="text-body-md font-body-md text-surface-variant line-clamp-2">Empower the next generation by teaching foundational coding and digital literacy skills to students in emerging regions.</p>
 </div>
-</div>
+</a>
 {/*  Standard Role Card  */}
-<div className="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<a href="#apply" className="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-pointer group">
 <div>
 <div className="flex gap-2 mb-4 flex-wrap">
 <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-label-md">On-Site</span>
@@ -115,9 +122,9 @@ export default function Volunteer() {
 <span className="text-label-md font-label-md text-secondary">Nairobi, Kenya</span>
 <span className="material-symbols-outlined text-primary">arrow_outward</span>
 </div>
-</div>
+</a>
 {/*  Standard Role Card  */}
-<div className="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<a href="#apply" className="bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-pointer group">
 <div>
 <div className="flex gap-2 mb-4 flex-wrap">
 <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-label-md">Hybrid</span>
@@ -130,12 +137,12 @@ export default function Volunteer() {
 <span className="text-label-md font-label-md text-secondary">Global</span>
 <span className="material-symbols-outlined text-primary">arrow_outward</span>
 </div>
-</div>
+</a>
 </div>
 </div>
 </section>
 {/*  Application Form Section (Glassmorphism layout)  */}
-<section className="py-stack-lg px-margin-desktop relative overflow-hidden" id="apply">
+<section className="py-stack-lg px-margin-mobile md:px-margin-desktop relative overflow-hidden" id="apply">
 {/*  Decorative background blob  */}
 <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary-fixed/30 rounded-full blur-3xl -z-10 translate-x-1/3 -translate-y-1/4"></div>
 <div className="max-w-4xl mx-auto glass-panel rounded-xl p-8 md:p-12 ambient-shadow">
@@ -160,32 +167,39 @@ export default function Volunteer() {
 <span className={`text-xs font-label-md mt-2 hidden md:block ${currentStep >= 3 ? 'text-primary' : 'text-on-surface-variant'}`}>Motivation</span>
 </div>
 </div>
-<form className="space-y-6" id="volunteer-form">
+{submitted ? (
+<div role="status" className="text-center space-y-4">
+<h3 className="text-headline-md font-headline-md text-primary">Thank you, {name.trim().split(" ")[0]}.</h3>
+<p className="text-body-md font-body-md text-on-surface-variant max-w-lg mx-auto">CompassionGlobal is a demonstration project, so your application was not sent to anyone. Only your name is saved, in this browser, to greet you on the dashboard.</p>
+<Link href="/dashboard" className="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors">Go to Dashboard <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></Link>
+</div>
+) : (
+<form className="space-y-6" id="volunteer-form" noValidate onSubmit={handleSubmit}>
 {/*  Step 1: Personal Details  */}
-<div className={currentStep === 1 ? "space-y-6 transition-opacity duration-300 block" : "hidden"}>
+<div data-step="1" className={currentStep === 1 ? "space-y-6 transition-opacity duration-300 block" : "hidden"}>
 <h3 className="text-headline-md font-headline-md text-on-surface border-b border-outline-variant/30 pb-2">Personal Details</h3>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div className="flex flex-col gap-2">
-<label className="text-label-md font-label-md text-on-surface">Full Name</label>
-<input value={name} onChange={(e) => setName(e.target.value)} className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="Jane Doe" type="text"/>
+<label htmlFor="full-name" className="text-label-md font-label-md text-on-surface">Full Name</label>
+<input id="full-name" name="name" autoComplete="name" required pattern=".*\S.*" title="Please enter your name" value={name} onChange={(e) => setName(e.target.value)} className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="Jane Doe" type="text"/>
 </div>
 <div className="flex flex-col gap-2">
-<label className="text-label-md font-label-md text-on-surface">Email Address</label>
-<input className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="jane@example.com" type="email"/>
+<label htmlFor="email" className="text-label-md font-label-md text-on-surface">Email Address</label>
+<input id="email" name="email" autoComplete="email" required className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="jane@example.com" type="email"/>
 </div>
 <div className="flex flex-col gap-2 md:col-span-2">
-<label className="text-label-md font-label-md text-on-surface">Location (City, Country)</label>
-<input className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="e.g. London, UK" type="text"/>
+<label htmlFor="location" className="text-label-md font-label-md text-on-surface">Location (City, Country)</label>
+<input id="location" name="location" required className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-2 text-body-md font-body-md text-on-surface placeholder-secondary focus:ring-0 transition-all" placeholder="e.g. London, UK" type="text"/>
 </div>
 </div>
 <div className="flex justify-end pt-4">
-<button onClick={() => setCurrentStep(2)} className="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2" type="button">
+<button className="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2" type="submit">
                                 Next Step <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
 </div>
 </div>
 {/*  Step 2: Skills & Interests  */}
-<div className={currentStep === 2 ? "space-y-6 transition-opacity duration-300 block" : "hidden"}>
+<div data-step="2" className={currentStep === 2 ? "space-y-6 transition-opacity duration-300 block" : "hidden"}>
 <h3 className="text-headline-md font-headline-md text-on-surface border-b border-outline-variant/30 pb-2">Skills &amp; Areas of Interest</h3>
 <p className="text-body-md font-body-md text-on-surface-variant">Select all areas where you feel you can contribute.</p>
 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -218,21 +232,21 @@ export default function Volunteer() {
 <button onClick={() => setCurrentStep(1)} className="border-2 border-outline-variant text-on-surface px-8 py-3 rounded-full text-label-md font-label-md hover:bg-surface-container transition-colors" type="button">
                                 Back
                             </button>
-<button onClick={() => setCurrentStep(3)} className="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2" type="button">
+<button className="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2" type="submit">
                                 Next Step <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
 </div>
 </div>
 {/*  Step 3: Availability & Motivation  */}
-<div className={currentStep === 3 ? "space-y-6 transition-opacity duration-300 block" : "hidden"}>
+<div data-step="3" className={currentStep === 3 ? "space-y-6 transition-opacity duration-300 block" : "hidden"}>
 <h3 className="text-headline-md font-headline-md text-on-surface border-b border-outline-variant/30 pb-2">Availability &amp; Motivation</h3>
 <div className="flex flex-col gap-2">
-<label className="text-label-md font-label-md text-on-surface">Why do you want to join CompassionGlobal?</label>
-<textarea className="w-full bg-transparent border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary p-4 text-body-md font-body-md text-on-surface placeholder-secondary transition-all" placeholder="Share a brief note about what inspires you..." rows={4}></textarea>
+<label htmlFor="motivation" className="text-label-md font-label-md text-on-surface">Why do you want to join CompassionGlobal?</label>
+<textarea id="motivation" name="motivation" required className="w-full bg-transparent border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary p-4 text-body-md font-body-md text-on-surface placeholder-secondary transition-all" placeholder="Share a brief note about what inspires you..." rows={4}></textarea>
 </div>
 <div className="flex flex-col gap-2 mt-4">
-<label className="text-label-md font-label-md text-on-surface">Weekly Availability</label>
-<select defaultValue="" className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-3 text-body-md font-body-md text-on-surface focus:ring-0 transition-all appearance-none cursor-pointer">
+<label htmlFor="availability" className="text-label-md font-label-md text-on-surface">Weekly Availability</label>
+<select id="availability" name="availability" required defaultValue="" className="w-full bg-transparent border-b border-outline-variant focus:border-primary focus:border-b-2 px-0 py-3 text-body-md font-body-md text-on-surface focus:ring-0 transition-all appearance-none cursor-pointer">
 <option disabled value="">Select estimated hours...</option>
 <option value="1-5">1 - 5 hours / week</option>
 <option value="5-15">5 - 15 hours / week</option>
@@ -244,13 +258,14 @@ export default function Volunteer() {
 <button onClick={() => setCurrentStep(2)} className="border-2 border-outline-variant text-on-surface px-8 py-3 rounded-full text-label-md font-label-md hover:bg-surface-container transition-colors" type="button">
                                 Back
                             </button>
-<button onClick={handleSubmit} className="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2 shadow-md" type="button">
+<button className="bg-primary text-on-primary px-8 py-3 rounded-full text-label-md font-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2 shadow-md" type="submit">
                                 Submit Application <span className="material-symbols-outlined text-[18px]">check_circle</span>
 </button>
 </div>
 </div>
 </form>
+)}
 </div>
 </section>
-</main>);
+</>);
 }
